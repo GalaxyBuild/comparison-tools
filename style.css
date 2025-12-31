@@ -1,0 +1,55 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    max-width: 800px;
+}
+
+h2 {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.btn {
+    padding: 10px 20px;
+    font-size: 1.1rem;
+}
+
+.stats-box {
+    display: inline-block;
+    white-space: nowrap;
+    border-left: 4px solid #0d6efd;
+    padding: 12px 20px; /* Increased right padding for margin */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background-color: #fff;
+    border-radius: 6px;
+    margin-right: 20px; /* Space from right edge of container */
+}
+
+    .stats-box h4 {
+        color: #333;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+
+    .stats-box p {
+        font-size: 1.1rem;
+        margin-bottom: 0;
+        white-space: nowrap;
+        display: inline-block;
+        margin-right: 20px; /* Space between the two stats */
+    }
+
+/* For smaller windows or screens */
+@media (max-width: 768px) {
+    .stats-box {
+        padding: 10px 15px;
+        margin-right: 10px;
+    }
+
+        .stats-box p {
+            font-size: 0.95rem;
+            margin-right: 10px;
+        }
+}
