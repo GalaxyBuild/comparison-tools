@@ -7,6 +7,8 @@ function formatCityLabel(city) {
 }
 
 $(document).ready(function () {
+    initMap();
+
     // Search cities with the Geocoding API. It returns every match with its
     // state and country, so cities with the same name can be told apart.
     $('#city1, #city2').autocomplete({
@@ -90,6 +92,7 @@ $(document).ready(function () {
         const km = haversineKm(city1, city2);
 
         $('#distanceValue').text(formatDistance(km));
+        showOnMap(city1, city2, label1, label2);
 
         Promise.all([getTimezoneOffset(city1), getTimezoneOffset(city2)])
             .then(([offset1, offset2]) => {
@@ -154,4 +157,39 @@ function describeTimeDifference(offset1, offset2, label1, label2) {
     return diff > 0
         ? `${label1} is ${amount} ahead of ${label2}.`
         : `${label2} is ${amount} ahead of ${label1}.`;
+}
+
+// Leaflet map. It starts on the whole world and updates after each compare.
+let map = null;
+let mapLayer = null;
+
+function initMap() {
+    if (typeof L === 'undefined') return;
+
+    map = L.map('map', { worldCopyJump: true }).setView([20, 0], 2);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    mapLayer = L.layerGroup().addTo(map);
+}
+
+function showOnMap(city1, city2, label1, label2) {
+    if (!map) return;
+
+    mapLayer.clearLayers();
+
+    const point1 = L.latLng(city1.lat, city1.lon);
+    const point2 = L.latLng(city2.lat, city2.lon);
+
+    L.marker(point1).bindPopup(label1).addTo(mapLayer);
+    L.marker(point2).bindPopup(label2).addTo(mapLayer);
+    L.polyline([point1, point2], {
+        color: '#0d6efd',
+        weight: 3,
+        dashArray: '8 8'
+    }).addTo(mapLayer);
+
+    map.fitBounds([point1, point2], { padding: [40, 40] });
+    map.invalidateSize();
 }
